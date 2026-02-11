@@ -9,6 +9,6 @@ app.mount("/static", StaticFiles(directory="src/static"), name="static")
 templates = Jinja2Templates(directory="src/templates")
 
 @app.get("/", response_class = HTMLResponse)
-def read_root(request: Request):
-    return {"Hello": "World"}
+def normal(request: Request):
+    return templates.TemplateResponse("index.html", {"request": request})
 
